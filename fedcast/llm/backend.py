@@ -56,18 +56,40 @@ def parse_json_text(text: str) -> dict:
     return json.loads(text[start:end + 1])
 
 
+class TransientLLMError(RuntimeError):
+    """A failure worth another try: the CLI answered with an error envelope and no message, or the service was
+    overloaded. An authentication or usage error is not one of these and is raised at once."""
+
+
+_TRANSIENT = re.compile(r"overloaded|rate.?limit|timed? ?out|connection|5\d\d", re.I)
+
+
 class ClaudeCodeBackend:
     name = "claude-code"
 
-    def __init__(self, model: str | None = None, timeout_s: int = 600):
+    def __init__(self, model: str | None = None, timeout_s: int = 600, attempts: int = 3, backoff_s: float = 5.0):
         self.model = model
         self.timeout_s = timeout_s
+        self.attempts = attempts
+        self.backoff_s = backoff_s
 
     def complete(self, system: str, prompt: str, schema: dict, run: int = 0) -> Completion:
+        """One completion, retried on a transient failure. The prompt and the schema are the same on every attempt, so
+        the prompt hash and the record are unaffected: a retry is a second ask of the same question."""
         cmd = ["claude", "-p", "--output-format", "json", "--json-schema", json.dumps(schema),
                "--tools", "", "--no-session-persistence", "--system-prompt", system]
         if self.model:
             cmd += ["--model", self.model]
+        for attempt in range(1, self.attempts + 1):
+            try:
+                return self._call(cmd, prompt, prompt_hash(system, prompt, schema, run))
+            except TransientLLMError as e:
+                if attempt == self.attempts:
+                    raise RuntimeError(f"{e} (after {attempt} attempts)") from e
+                time.sleep(self.backoff_s * attempt)
+        raise RuntimeError("claude -p: no attempt was made")  # attempts < 1
+
+    def _call(self, cmd: list[str], prompt: str, key: str) -> Completion:
         t0 = time.time()
         # the prompt goes through stdin: it can be far longer than a Windows command line allows
         proc = subprocess.run(cmd, input=prompt, capture_output=True, text=True, encoding="utf-8",
@@ -76,11 +98,15 @@ class ClaudeCodeBackend:
             raise RuntimeError(f"claude -p failed ({proc.returncode}): {proc.stderr.strip()[:500]}")
         env = json.loads(proc.stdout)
         if env.get("is_error"):
-            raise RuntimeError("claude -p error: " + str(env.get("result"))[:500])
+            msg = env.get("result")
+            detail = ("claude -p error: " + (str(msg) if msg else f"no message (subtype {env.get('subtype')})"))[:500]
+            if not msg or _TRANSIENT.search(str(msg)):
+                raise TransientLLMError(detail)
+            raise RuntimeError(detail)
         output = env.get("structured_output") or parse_json_text(env.get("result", ""))
         model = next(iter(env.get("modelUsage") or {}), self.model or "")
         return Completion(output=output, backend=self.name, model=model, duration_s=round(time.time() - t0, 1),
-                          prompt_hash=prompt_hash(system, prompt, schema, run), raw=env.get("result", ""),
+                          prompt_hash=key, raw=env.get("result", ""),
                           meta={"session_id": env.get("session_id"), "cost_usd": env.get("total_cost_usd"),
                                 "num_turns": env.get("num_turns"), "usage": env.get("usage")})
 

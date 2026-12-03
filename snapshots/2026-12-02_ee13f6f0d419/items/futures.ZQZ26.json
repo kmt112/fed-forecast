@@ -1,0 +1,14 @@
+{
+ "id": "futures.ZQZ26",
+ "kind": "futures",
+ "source": "finance.yahoo.com/quote/ZQZ26.CBT",
+ "fetched_at": "2026-12-03T01:58:40+00:00",
+ "content": {
+  "symbol": "ZQZ26.CBT",
+  "contract_month": "2026-12",
+  "price": 95.925,
+  "price_time_unix": 1796252484,
+  "volume": 26
+ },
+ "sha256": "bb98e368a342ccd2d186cf8749a9a0b146b4132d4253f49b5fe1db752da1360e"
+}
