@@ -1,0 +1,982 @@
+{
+ "analyst": "financial",
+ "analyst_no": 8,
+ "prompt_version": "specialists-v3-repair",
+ "prompt_chars": 4261,
+ "created_at": "2026-12-03T02:52:24+00:00",
+ "snapshot_hash": "ee13f6f0d419df726917081c2cc03a090c7ef3c215c45f6b808c094a577bc536",
+ "backend": "replay",
+ "runs": [
+  {
+   "completion": {
+    "output": {
+     "claims": [
+      {
+       "text": "The 2-year yield sits well above the policy rate, with a gap of 95bp that widened 28bp over four weeks, indicating the bond market is pricing in higher rates ahead rather than cuts.",
+       "quote": "\"gap_bp\": 95.0, \"change_4wk_bp\": 28.0",
+       "item": "signal.financial",
+       "lean": "hawkish"
+      },
+      {
+       "text": "The 2-year yield of 4.84 exceeds the policy rate of 3.89, so the front-end of the curve embeds a premium consistent with no imminent easing.",
+       "quote": "\"yield\": 4.84",
+       "item": "signal.financial",
+       "lean": "hawkish"
+      },
+      {
+       "text": "Breakeven inflation fell 0.2 percentage points over the past four weeks, a dovish development that partly contradicts the hawkish 2-year signal by pointing to easing inflation expectations.",
+       "quote": "\"change_4wk_pp\": -0.2",
+       "item": "signal.financial",
+       "lean": "dovish"
+      },
+      {
+       "text": "The NFCI remains negative at -0.407 (loose conditions) but edged up 0.049 over four weeks, a mild tightening that leaves financial conditions overall accommodative.",
+       "quote": "\"level\": -0.407, \"date\": \"2026-11-27\", \"change_4wk\": 0.049",
+       "item": "signal.financial",
+       "lean": "neutral"
+      },
+      {
+       "text": "Given the last decision was a hold, base rates assign an 0.839 probability to another hold, so the bond market's higher-rate pricing corroborates a steady-policy outlook rather than cuts.",
+       "quote": "\"hold\": 0.839",
+       "item": "signal.base_rates",
+       "lean": "neutral"
+      },
+      {
+       "text": "The most recent statement does not address financial conditions beyond noting continued ample reserves, offering no explicit easing or tightening signal.",
+       "quote": "The Committee is continuing its policy of maintaining ample reserves in the banking system.",
+       "item": "fed.statement.2026-10-28",
+       "lean": "neutral"
+      },
+      {
+       "text": "The statement still flags inflation as elevated, which is consistent with the bond market pricing a higher-for-longer rate path.",
+       "quote": "Inflation remains elevated.",
+       "item": "fed.statement.2026-10-28",
+       "lean": "hawkish"
+      }
+     ],
+     "tilt_bp": 3,
+     "confidence": "medium",
+     "summary": "The bond market is pricing a higher-for-longer path: the 2-year yield (4.84) is 95bp above the policy rate (3.89) and that gap widened 28bp in four weeks, implying no imminent cut. This corroborates the base-rate evidence, which puts an 0.839 probability on a hold given the last decision was a hold, and the statement's note that inflation remains elevated. Two offsets temper the hawkish read: breakevens fell 0.2pp over four weeks (dovish), and the NFCI remains negative at -0.407 (loose), rising only slightly. The statement itself says nothing explicit about financial conditions beyond maintaining ample reserves. Net, the dominant, widening 2-year gap tilts the read modestly hawkish, partly offset by softening breakevens, for a small +3bp tilt.",
+     "watchouts": []
+    },
+    "backend": "claude-code",
+    "model": "claude-opus-4-8[1m]",
+    "duration_s": 41.3,
+    "prompt_hash": "4b60250c7ee3bb47",
+    "meta": {
+     "session_id": "67c14125-3199-46dd-b50f-13a54238dff7",
+     "cost_usd": 0.206192,
+     "num_turns": 2,
+     "usage": {
+      "input_tokens": 4,
+      "cache_creation_input_tokens": 8098,
+      "cache_read_input_tokens": 86884,
+      "output_tokens": 3270,
+      "server_tool_use": {
+       "web_search_requests": 0,
+       "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+       "ephemeral_1h_input_tokens": 8098,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+       {
+        "input_tokens": 2,
+        "output_tokens": 398,
+        "cache_read_input_tokens": 86884,
+        "cache_creation_input_tokens": 5077,
+        "cache_creation": {
+         "ephemeral_5m_input_tokens": 0,
+         "ephemeral_1h_input_tokens": 5077
+        },
+        "type": "message"
+       }
+      ],
+      "speed": "standard"
+     }
+    }
+   },
+   "verification": {
+    "claims": [
+     {
+      "text": "The 2-year yield sits well above the policy rate, with a gap of 95bp that widened 28bp over four weeks, indicating the bond market is pricing in higher rates ahead rather than cuts.",
+      "quote": "\"gap_bp\": 95.0, \"change_4wk_bp\": 28.0",
+      "item": "signal.financial",
+      "lean": "hawkish",
+      "verified": true,
+      "leaked_numbers": []
+     },
+     {
+      "text": "The 2-year yield of 4.84 exceeds the policy rate of 3.89, so the front-end of the curve embeds a premium consistent with no imminent easing.",
+      "quote": "\"yield\": 4.84",
+      "item": "signal.financial",
+      "lean": "hawkish",
+      "verified": true,
+      "leaked_numbers": []
+     },
+     {
+      "text": "Breakeven inflation fell 0.2 percentage points over the past four weeks, a dovish development that partly contradicts the hawkish 2-year signal by pointing to easing inflation expectations.",
+      "quote": "\"change_4wk_pp\": -0.2",
+      "item": "signal.financial",
+      "lean": "dovish",
+      "verified": true,
+      "leaked_numbers": []
+     },
+     {
+      "text": "The NFCI remains negative at -0.407 (loose conditions) but edged up 0.049 over four weeks, a mild tightening that leaves financial conditions overall accommodative.",
+      "quote": "\"level\": -0.407, \"date\": \"2026-11-27\", \"change_4wk\": 0.049",
+      "item": "signal.financial",
+      "lean": "neutral",
+      "verified": true,
+      "leaked_numbers": []
+     },
+     {
+      "text": "Given the last decision was a hold, base rates assign an 0.839 probability to another hold, so the bond market's higher-rate pricing corroborates a steady-policy outlook rather than cuts.",
+      "quote": "\"hold\": 0.839",
+      "item": "signal.base_rates",
+      "lean": "neutral",
+      "verified": true,
+      "leaked_numbers": []
+     },
+     {
+      "text": "The most recent statement does not address financial conditions beyond noting continued ample reserves, offering no explicit easing or tightening signal.",
+      "quote": "The Committee is continuing its policy of maintaining ample reserves in the banking system.",
+      "item": "fed.statement.2026-10-28",
+      "lean": "neutral",
+      "verified": true,
+      "leaked_numbers": []
+     },
+     {
+      "text": "The statement still flags inflation as elevated, which is consistent with the bond market pricing a higher-for-longer rate path.",
+      "quote": "Inflation remains elevated.",
+      "item": "fed.statement.2026-10-28",
+      "lean": "hawkish",
+      "verified": true,
+      "leaked_numbers": []
+     }
+    ],
+    "n_claims": 7,
+    "n_verified": 7,
+    "groundedness_pct": 100.0,
+    "leakage_count": 0,
+    "watchouts_required": [],
+    "watchouts_missing": [],
+    "tilt_bp": 3.0,
+    "tilt_clipped": false
+   }
+  },
+  {
+   "completion": {
+    "output": {
+     "claims": [
+      {
+       "text": "The 2-year yield sits well above the policy rate, with the gap at 95 basis points and widening by 28 basis points over four weeks, indicating the bond market is pricing a higher rate path rather than cuts — a hawkish signal.",
+       "quote": "\"gap_bp\": 95.0, \"change_4wk_bp\": 28.0",
+       "item": "signal.financial",
+       "lean": "hawkish"
+      },
+      {
+       "text": "The policy rate of 3.89 is far below the 2-year yield of 4.84, so the front end of the curve embeds expectations of higher rates ahead.",
+       "quote": "policy_rate: 3.89",
+       "item": "signal.financial",
+       "lean": "hawkish"
+      },
+      {
+       "text": "Breakeven inflation is only slightly above the goal (0.19 pp) and has fallen 0.2 pp over four weeks, a mildly dovish development on inflation expectations that partly offsets the hawkish rate signal.",
+       "quote": "\"level\": 2.19, \"date\": \"2026-12-02\", \"vs_goal_pp\": 0.19, \"change_4wk_pp\": -0.2",
+       "item": "signal.financial",
+       "lean": "dovish"
+      },
+      {
+       "text": "The NFCI is negative (accommodative conditions) but tightened slightly over four weeks, a roughly neutral-to-mildly-tightening backdrop.",
+       "quote": "\"level\": -0.407, \"date\": \"2026-11-27\", \"change_4wk\": 0.049",
+       "item": "signal.financial",
+       "lean": "neutral"
+      },
+      {
+       "text": "The base rates corroborate the bond market's non-dovish read: conditional on the last decision being a hold, the probability of another hold is high and hiking slightly outweighs cutting.",
+       "quote": "\"given_last\": {\"cut\": 0.063, \"hold\": 0.839, \"hike\": 0.098}",
+       "item": "signal.base_rates",
+       "lean": "hawkish"
+      },
+      {
+       "text": "The statement frames inflation as still a problem, consistent with a bond market pricing rates above the policy rate rather than easing.",
+       "quote": "Inflation remains elevated.",
+       "item": "fed.statement.2026-10-28",
+       "lean": "hawkish"
+      },
+      {
+       "text": "The statements do not contain any explicit reference to financial conditions; neither the September nor October statement mentions financial conditions, so that part of the question is not addressed in the evidence.",
+       "quote": "The Committee is continuing its policy of maintaining ample reserves in the banking system.",
+       "item": "fed.statement.2026-10-28",
+       "lean": "neutral"
+      }
+     ],
+     "watchouts": [],
+     "tilt_bp": 4,
+     "confidence": "medium",
+     "summary": "The bond market is pricing a higher-for-longer / higher rate path: the 2-year yield (4.84) sits 95 bp above the policy rate (3.89) and that gap widened 28 bp in four weeks, a hawkish signal. This corroborates the base-rates read, where after a hold the dominant outcome is another hold with hiking (0.098) slightly outweighing cutting (0.063), and the statement's framing that 'Inflation remains elevated.' It is partly contradicted by softening breakevens (2.19, down 0.2 pp, only 0.19 pp above goal) and a still-accommodative NFCI (-0.407) that tightened only marginally. The statements contain no explicit reference to financial conditions, so that element is not in the evidence. Net tilt is modestly hawkish (+4)."
+    },
+    "backend": "claude-code",
+    "model": "claude-opus-4-8[1m]",
+    "duration_s": 39.7,
+    "prompt_hash": "5ab6005238a72610",
+    "meta": {
+     "session_id": "9d1cf903-3ff2-4348-85e0-63a878f7f241",
+     "cost_usd": 0.1740775,
+     "num_turns": 2,
+     "usage": {
+      "input_tokens": 4,
+      "cache_creation_input_tokens": 4923,
+      "cache_read_input_tokens": 89905,
+      "output_tokens": 3195,
+      "server_tool_use": {
+       "web_search_requests": 0,
+       "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+       "ephemeral_1h_input_tokens": 4923,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+       {
+        "input_tokens": 2,
+        "output_tokens": 481,
+        "cache_read_input_tokens": 86884,
+        "cache_creation_input_tokens": 4923,
+        "cache_creation": {
+         "ephemeral_5m_input_tokens": 0,
+         "ephemeral_1h_input_tokens": 4923
+        },
+        "type": "message"
+       }
+      ],
+      "speed": "standard"
+     }
+    }
+   },
+   "verification": {
+    "claims": [
+     {
+      "text": "The 2-year yield sits well above the policy rate, with the gap at 95 basis points and widening by 28 basis points over four weeks, indicating the bond market is pricing a higher rate path rather than cuts — a hawkish signal.",
+      "quote": "\"gap_bp\": 95.0, \"change_4wk_bp\": 28.0",
+      "item": "signal.financial",
+      "lean": "hawkish",
+      "verified": true,
+      "leaked_numbers": []
+     },
+     {
+      "text": "The policy rate of 3.89 is far below the 2-year yield of 4.84, so the front end of the curve embeds expectations of higher rates ahead.",
+      "quote": "policy_rate: 3.89",
+      "item": "signal.financial",
+      "lean": "hawkish",
+      "verified": true,
+      "leaked_numbers": []
+     },
+     {
+      "text": "Breakeven inflation is only slightly above the goal (0.19 pp) and has fallen 0.2 pp over four weeks, a mildly dovish development on inflation expectations that partly offsets the hawkish rate signal.",
+      "quote": "\"level\": 2.19, \"date\": \"2026-12-02\", \"vs_goal_pp\": 0.19, \"change_4wk_pp\": -0.2",
+      "item": "signal.financial",
+      "lean": "dovish",
+      "verified": true,
+      "leaked_numbers": []
+     },
+     {
+      "text": "The NFCI is negative (accommodative conditions) but tightened slightly over four weeks, a roughly neutral-to-mildly-tightening backdrop.",
+      "quote": "\"level\": -0.407, \"date\": \"2026-11-27\", \"change_4wk\": 0.049",
+      "item": "signal.financial",
+      "lean": "neutral",
+      "verified": true,
+      "leaked_numbers": []
+     },
+     {
+      "text": "The base rates corroborate the bond market's non-dovish read: conditional on the last decision being a hold, the probability of another hold is high and hiking slightly outweighs cutting.",
+      "quote": "\"given_last\": {\"cut\": 0.063, \"hold\": 0.839, \"hike\": 0.098}",
+      "item": "signal.base_rates",
+      "lean": "hawkish",
+      "verified": true,
+      "leaked_numbers": []
+     },
+     {
+      "text": "The statement frames inflation as still a problem, consistent with a bond market pricing rates above the policy rate rather than easing.",
+      "quote": "Inflation remains elevated.",
+      "item": "fed.statement.2026-10-28",
+      "lean": "hawkish",
+      "verified": true,
+      "leaked_numbers": []
+     },
+     {
+      "text": "The statements do not contain any explicit reference to financial conditions; neither the September nor October statement mentions financial conditions, so that part of the question is not addressed in the evidence.",
+      "quote": "The Committee is continuing its policy of maintaining ample reserves in the banking system.",
+      "item": "fed.statement.2026-10-28",
+      "lean": "neutral",
+      "verified": true,
+      "leaked_numbers": []
+     }
+    ],
+    "n_claims": 7,
+    "n_verified": 7,
+    "groundedness_pct": 100.0,
+    "leakage_count": 0,
+    "watchouts_required": [],
+    "watchouts_missing": [],
+    "tilt_bp": 4.0,
+    "tilt_clipped": false
+   }
+  },
+  {
+   "completion": {
+    "output": {
+     "claims": [
+      {
+       "text": "The 2-year yield is 4.84 versus a policy rate of 3.89, a 95 bp gap that widened 28 bp over four weeks, so the bond market is pricing in higher rates ahead — a hawkish signal.",
+       "quote": "two_year: {\"yield\": 4.84, \"date\": \"2026-12-01\", \"gap_bp\": 95.0, \"change_4wk_bp\": 28.0, \"ago_date\": \"2026-10-30\"}",
+       "item": "signal.financial",
+       "lean": "hawkish"
+      },
+      {
+       "text": "The policy rate stands at 3.89, well below the 4.84 two-year yield, confirming the front end sees rates above the current setting.",
+       "quote": "policy_rate: 3.89",
+       "item": "signal.financial",
+       "lean": "neutral"
+      },
+      {
+       "text": "Breakeven inflation is 2.19, only 0.19 pp above goal and down 0.2 pp over four weeks, so market inflation compensation is easing slightly — a mild dovish counterweight.",
+       "quote": "breakeven: {\"level\": 2.19, \"date\": \"2026-12-02\", \"vs_goal_pp\": 0.19, \"change_4wk_pp\": -0.2}",
+       "item": "signal.financial",
+       "lean": "dovish"
+      },
+      {
+       "text": "The NFCI is negative at -0.407 (accommodative) but rose 0.049 over four weeks, indicating a modest tightening of still-loose financial conditions.",
+       "quote": "nfci: {\"level\": -0.407, \"date\": \"2026-11-27\", \"change_4wk\": 0.049}",
+       "item": "signal.financial",
+       "lean": "hawkish"
+      },
+      {
+       "text": "Conditional on the last decision being a hold, the base rates put a higher probability on a hike (0.098) than a cut (0.063), corroborating the hawkish tilt in the 2-year gap.",
+       "quote": "given_last: {\"cut\": 0.063, \"hold\": 0.839, \"hike\": 0.098}",
+       "item": "signal.base_rates",
+       "lean": "hawkish"
+      },
+      {
+       "text": "The most recent statement's only reference to financial conditions is its commitment to ample reserves, offering no explicit easing or tightening guidance.",
+       "quote": "The Committee is continuing its policy of maintaining ample reserves in the banking system.",
+       "item": "fed.statement.2026-10-28",
+       "lean": "neutral"
+      },
+      {
+       "text": "The October statement notes inflation remains elevated with two members dissenting in favor of a hike, which aligns with the bond market's upward rate pricing.",
+       "quote": "Voting against the monetary policy action were Lisa D. Cook and Beth M. Hammack, who preferred to raise the target range for the federal funds rate by 1/4 percentage point at this meeting.",
+       "item": "fed.statement.2026-10-28",
+       "lean": "hawkish"
+      }
+     ],
+     "watchouts": [],
+     "tilt_bp": 3,
+     "confidence": "medium",
+     "summary": "The bond market is pricing rates above the current setting: the 2-year yield (4.84) sits 95 bp above the policy rate (3.89) and that gap widened 28 bp over four weeks, a hawkish lean. This corroborates the base rates, where a post-hold meeting is more likely to produce a hike (0.098) than a cut (0.063), and the October statement's two hawkish dissents plus elevated inflation language. The main contradicting signal is breakevens easing slightly (2.19, down 0.2 pp over four weeks). Financial conditions (NFCI -0.407) remain accommodative but tightened modestly (+0.049). The statement itself says nothing explicit about financial conditions beyond maintaining ample reserves. Net: a modest hawkish tilt of about +3 bp."
+    },
+    "backend": "claude-code",
+    "model": "claude-opus-4-8[1m]",
+    "duration_s": 39.2,
+    "prompt_hash": "25aeff528867bec0",
+    "meta": {
+     "session_id": "1ebf83b2-5d67-4996-a88e-5b50b3344702",
+     "cost_usd": 0.21261199999999997,
+     "num_turns": 2,
+     "usage": {
+      "input_tokens": 4,
+      "cache_creation_input_tokens": 8840,
+      "cache_read_input_tokens": 86884,
+      "output_tokens": 3230,
+      "server_tool_use": {
+       "web_search_requests": 0,
+       "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+       "ephemeral_1h_input_tokens": 8840,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+       {
+        "input_tokens": 2,
+        "output_tokens": 284,
+        "cache_read_input_tokens": 86884,
+        "cache_creation_input_tokens": 5485,
+        "cache_creation": {
+         "ephemeral_5m_input_tokens": 0,
+         "ephemeral_1h_input_tokens": 5485
+        },
+        "type": "message"
+       }
+      ],
+      "speed": "standard"
+     }
+    }
+   },
+   "verification": {
+    "claims": [
+     {
+      "text": "The 2-year yield is 4.84 versus a policy rate of 3.89, a 95 bp gap that widened 28 bp over four weeks, so the bond market is pricing in higher rates ahead — a hawkish signal.",
+      "quote": "two_year: {\"yield\": 4.84, \"date\": \"2026-12-01\", \"gap_bp\": 95.0, \"change_4wk_bp\": 28.0, \"ago_date\": \"2026-10-30\"}",
+      "item": "signal.financial",
+      "lean": "hawkish",
+      "verified": true,
+      "leaked_numbers": []
+     },
+     {
+      "text": "The policy rate stands at 3.89, well below the 4.84 two-year yield, confirming the front end sees rates above the current setting.",
+      "quote": "policy_rate: 3.89",
+      "item": "signal.financial",
+      "lean": "neutral",
+      "verified": true,
+      "leaked_numbers": []
+     },
+     {
+      "text": "Breakeven inflation is 2.19, only 0.19 pp above goal and down 0.2 pp over four weeks, so market inflation compensation is easing slightly — a mild dovish counterweight.",
+      "quote": "breakeven: {\"level\": 2.19, \"date\": \"2026-12-02\", \"vs_goal_pp\": 0.19, \"change_4wk_pp\": -0.2}",
+      "item": "signal.financial",
+      "lean": "dovish",
+      "verified": true,
+      "leaked_numbers": []
+     },
+     {
+      "text": "The NFCI is negative at -0.407 (accommodative) but rose 0.049 over four weeks, indicating a modest tightening of still-loose financial conditions.",
+      "quote": "nfci: {\"level\": -0.407, \"date\": \"2026-11-27\", \"change_4wk\": 0.049}",
+      "item": "signal.financial",
+      "lean": "hawkish",
+      "verified": true,
+      "leaked_numbers": []
+     },
+     {
+      "text": "Conditional on the last decision being a hold, the base rates put a higher probability on a hike (0.098) than a cut (0.063), corroborating the hawkish tilt in the 2-year gap.",
+      "quote": "given_last: {\"cut\": 0.063, \"hold\": 0.839, \"hike\": 0.098}",
+      "item": "signal.base_rates",
+      "lean": "hawkish",
+      "verified": true,
+      "leaked_numbers": []
+     },
+     {
+      "text": "The most recent statement's only reference to financial conditions is its commitment to ample reserves, offering no explicit easing or tightening guidance.",
+      "quote": "The Committee is continuing its policy of maintaining ample reserves in the banking system.",
+      "item": "fed.statement.2026-10-28",
+      "lean": "neutral",
+      "verified": true,
+      "leaked_numbers": []
+     },
+     {
+      "text": "The October statement notes inflation remains elevated with two members dissenting in favor of a hike, which aligns with the bond market's upward rate pricing.",
+      "quote": "Voting against the monetary policy action were Lisa D. Cook and Beth M. Hammack, who preferred to raise the target range for the federal funds rate by 1/4 percentage point at this meeting.",
+      "item": "fed.statement.2026-10-28",
+      "lean": "hawkish",
+      "verified": true,
+      "leaked_numbers": []
+     }
+    ],
+    "n_claims": 7,
+    "n_verified": 7,
+    "groundedness_pct": 100.0,
+    "leakage_count": 0,
+    "watchouts_required": [],
+    "watchouts_missing": [],
+    "tilt_bp": 3.0,
+    "tilt_clipped": false
+   },
+   "repair": {
+    "first": {
+     "completion": {
+      "output": {
+       "claims": [
+        {
+         "text": "The 2-year Treasury yields 4.84 versus a policy rate of 3.89, a positive gap, so the bond market is pricing rates above the current policy rate.",
+         "quote": "policy_rate: 3.89",
+         "item": "signal.financial",
+         "lean": "hawkish"
+        },
+        {
+         "text": "The 2-year gap stands at 95 basis points and has widened 28 bp over four weeks, a bond-market signal of higher-for-longer / tightening expectations.",
+         "quote": "\"gap_bp\": 95.0, \"change_4wk_bp\": 28.0",
+         "item": "signal.financial",
+         "lean": "hawkish"
+        },
+        {
+         "text": "Breakeven inflation is 2.19, only 0.19 pp above goal and down 0.2 pp over four weeks, so market inflation compensation is easing slightly.",
+         "quote": "\"level\": 2.19, \"vs_goal_pp\": 0.19, \"change_4wk_pp\": -0.2",
+         "item": "signal.financial",
+         "lean": "dovish"
+        },
+        {
+         "text": "The NFCI is negative at -0.407 (accommodative) but rose 0.049 over four weeks, indicating a modest tightening of still-loose financial conditions.",
+         "quote": "\"level\": -0.407, \"change_4wk\": 0.049",
+         "item": "signal.financial",
+         "lean": "neutral"
+        },
+        {
+         "text": "Given the last decision was a hold, the base rates put hold at 0.839 versus cut 0.063 and hike 0.098, so the historical prior strongly favors no change.",
+         "quote": "\"given_last\": {\"cut\": 0.063, \"hold\": 0.839, \"hike\": 0.098}",
+         "item": "signal.base_rates",
+         "lean": "neutral"
+        },
+        {
+         "text": "The statement's only reference to financial conditions is its commitment to ample reserves, giving no explicit easing or tightening guidance.",
+         "quote": "maintaining ample reserves in the banking system",
+         "item": "fed.statement.2026-10-28",
+         "lean": "neutral"
+        },
+        {
+         "text": "The statement says inflation remains elevated, which corroborates the bond market's positive, widening 2-year gap.",
+         "quote": "Inflation remains elevated.",
+         "item": "fed.statement.2026-10-28",
+         "lean": "hawkish"
+        }
+       ],
+       "tilt_bp": 3,
+       "confidence": "medium",
+       "summary": "The bond market is leaning hawkish: the 2-year yield (4.84) sits 95 bp above the policy rate (3.89) and that gap has widened 28 bp in four weeks, consistent with higher-for-longer pricing and corroborated by the statement's \\\"Inflation remains elevated.\\\" This is partly offset by dovish/neutral cross-currents: breakevens are only 0.19 pp above goal and falling 0.2 pp, the NFCI remains accommodative at -0.407 (though tightening 0.049), and the base-rate prior puts a hold at 0.839 given the last hold. The statement itself offers no explicit financial-conditions guidance beyond ample reserves. Net, the evidence is modestly hawkish, driven mainly by the widening 2-year gap, hence a small positive tilt.",
+       "watchouts": []
+      },
+      "backend": "claude-code",
+      "model": "claude-opus-4-8[1m]",
+      "duration_s": 39.3,
+      "prompt_hash": "3c53da19fe8c2c4e",
+      "meta": {
+       "session_id": "b31fde41-da72-4270-b6f1-be2beb574acf",
+       "cost_usd": 0.1718175,
+       "num_turns": 2,
+       "usage": {
+        "input_tokens": 4,
+        "cache_creation_input_tokens": 4827,
+        "cache_read_input_tokens": 89905,
+        "output_tokens": 3143,
+        "server_tool_use": {
+         "web_search_requests": 0,
+         "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+         "ephemeral_1h_input_tokens": 4827,
+         "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+         {
+          "input_tokens": 2,
+          "output_tokens": 521,
+          "cache_read_input_tokens": 86884,
+          "cache_creation_input_tokens": 4827,
+          "cache_creation": {
+           "ephemeral_5m_input_tokens": 0,
+           "ephemeral_1h_input_tokens": 4827
+          },
+          "type": "message"
+         }
+        ],
+        "speed": "standard"
+       }
+      }
+     },
+     "verification": {
+      "claims": [
+       {
+        "text": "The 2-year Treasury yields 4.84 versus a policy rate of 3.89, a positive gap, so the bond market is pricing rates above the current policy rate.",
+        "quote": "policy_rate: 3.89",
+        "item": "signal.financial",
+        "lean": "hawkish",
+        "verified": true,
+        "leaked_numbers": []
+       },
+       {
+        "text": "The 2-year gap stands at 95 basis points and has widened 28 bp over four weeks, a bond-market signal of higher-for-longer / tightening expectations.",
+        "quote": "\"gap_bp\": 95.0, \"change_4wk_bp\": 28.0",
+        "item": "signal.financial",
+        "lean": "hawkish",
+        "verified": true,
+        "leaked_numbers": []
+       },
+       {
+        "text": "Breakeven inflation is 2.19, only 0.19 pp above goal and down 0.2 pp over four weeks, so market inflation compensation is easing slightly.",
+        "quote": "\"level\": 2.19, \"vs_goal_pp\": 0.19, \"change_4wk_pp\": -0.2",
+        "item": "signal.financial",
+        "lean": "dovish",
+        "verified": false,
+        "leaked_numbers": []
+       },
+       {
+        "text": "The NFCI is negative at -0.407 (accommodative) but rose 0.049 over four weeks, indicating a modest tightening of still-loose financial conditions.",
+        "quote": "\"level\": -0.407, \"change_4wk\": 0.049",
+        "item": "signal.financial",
+        "lean": "neutral",
+        "verified": false,
+        "leaked_numbers": []
+       },
+       {
+        "text": "Given the last decision was a hold, the base rates put hold at 0.839 versus cut 0.063 and hike 0.098, so the historical prior strongly favors no change.",
+        "quote": "\"given_last\": {\"cut\": 0.063, \"hold\": 0.839, \"hike\": 0.098}",
+        "item": "signal.base_rates",
+        "lean": "neutral",
+        "verified": true,
+        "leaked_numbers": []
+       },
+       {
+        "text": "The statement's only reference to financial conditions is its commitment to ample reserves, giving no explicit easing or tightening guidance.",
+        "quote": "maintaining ample reserves in the banking system",
+        "item": "fed.statement.2026-10-28",
+        "lean": "neutral",
+        "verified": true,
+        "leaked_numbers": []
+       },
+       {
+        "text": "The statement says inflation remains elevated, which corroborates the bond market's positive, widening 2-year gap.",
+        "quote": "Inflation remains elevated.",
+        "item": "fed.statement.2026-10-28",
+        "lean": "hawkish",
+        "verified": true,
+        "leaked_numbers": []
+       }
+      ],
+      "n_claims": 7,
+      "n_verified": 5,
+      "groundedness_pct": 71.4,
+      "leakage_count": 0,
+      "watchouts_required": [],
+      "watchouts_missing": [],
+      "tilt_bp": 3.0,
+      "tilt_clipped": false
+     }
+    },
+    "reasons": [
+     {
+      "claim": "Breakeven inflation is 2.19, only 0.19 pp above goal and down 0.2 pp over four weeks, so market inflation compensation is easing slightly.",
+      "item": "signal.financial",
+      "quote": "\"level\": 2.19, \"vs_goal_pp\": 0.19, \"change_4wk_pp\": -0.2",
+      "problem": "quote not found"
+     },
+     {
+      "claim": "The NFCI is negative at -0.407 (accommodative) but rose 0.049 over four weeks, indicating a modest tightening of still-loose financial conditions.",
+      "item": "signal.financial",
+      "quote": "\"level\": -0.407, \"change_4wk\": 0.049",
+      "problem": "quote not found"
+     }
+    ],
+    "tilt_before_bp": 3.0,
+    "groundedness_before_pct": 71.4,
+    "leakage_before": 0,
+    "n_verified_before": 5,
+    "n_claims_before": 7
+   }
+  },
+  {
+   "completion": {
+    "output": {
+     "claims": [
+      {
+       "text": "The 2-year yield sits well above the policy rate, a gap that has been widening, implying the bond market is pricing firmer policy than the current setting.",
+       "quote": "two_year: {\"yield\": 4.84, \"date\": \"2026-12-01\", \"gap_bp\": 95.0, \"change_4wk_bp\": 28.0, \"ago_date\": \"2026-10-30\"}",
+       "item": "signal.financial",
+       "lean": "hawkish"
+      },
+      {
+       "text": "Against the current policy rate, the 2-year gap of 95bp is large.",
+       "quote": "policy_rate: 3.89",
+       "item": "signal.financial",
+       "lean": "hawkish"
+      },
+      {
+       "text": "Breakeven inflation is only modestly above goal and has declined over the past four weeks, a softening in expected inflation.",
+       "quote": "breakeven: {\"level\": 2.19, \"date\": \"2026-12-02\", \"vs_goal_pp\": 0.19, \"change_4wk_pp\": -0.2}",
+       "item": "signal.financial",
+       "lean": "dovish"
+      },
+      {
+       "text": "The NFCI is negative with a small positive 4-week change, indicating a marginal tightening of financial conditions from a loose level.",
+       "quote": "nfci: {\"level\": -0.407, \"date\": \"2026-11-27\", \"change_4wk\": 0.049}",
+       "item": "signal.financial",
+       "lean": "neutral"
+      },
+      {
+       "text": "Conditional on the last decision being a hold, the base rates put far more weight on another hold, with hike probability exceeding cut probability.",
+       "quote": "given_last: {\"cut\": 0.063, \"hold\": 0.839, \"hike\": 0.098}",
+       "item": "signal.base_rates",
+       "lean": "neutral"
+      },
+      {
+       "text": "The October statement does not discuss financial conditions as such; the only banking-system reference is to maintaining ample reserves, so a statement read on financial conditions is not in the evidence.",
+       "quote": "The Committee is continuing its policy of maintaining ample reserves in the banking system.",
+       "item": "fed.statement.2026-10-28",
+       "lean": "neutral"
+      }
+     ],
+     "watchouts": [],
+     "tilt_bp": 2,
+     "confidence": "medium",
+     "summary": "The financial-conditions evidence leans modestly hawkish on net. The clearest bond-market signal is the 2-year yield at 4.84 versus a 3.89 policy rate, a 95bp gap that has widened 28bp over four weeks, implying the market expects policy to stay firm or move higher rather than ease. The base-rate priors, conditional on the last hold, concentrate on hold (0.839) with hike (0.098) above cut (0.063), corroborating a no-ease/slightly-firm bias. Partly offsetting this, breakevens at 2.19 are only 0.19pp above goal and have fallen 0.2pp, a dovish inflation-expectations signal, while the NFCI (-0.407, +0.049 over four weeks) shows still-loose conditions tightening only marginally. The FOMC statements do not address financial conditions directly; the only banking-system reference is to maintaining ample reserves, so no explicit statement corroboration is available in the evidence. On balance the rising 2-year gap and the hold-biased base rates slightly outweigh the softening breakevens, yielding a small hawkish tilt of +2bp."
+    },
+    "backend": "claude-code",
+    "model": "claude-opus-4-8[1m]",
+    "duration_s": 40.2,
+    "prompt_hash": "ce31d69e770c7801",
+    "meta": {
+     "session_id": "0aeed5cb-e4f6-40f6-8626-ed3e35a9d9dc",
+     "cost_usd": 0.1754625,
+     "num_turns": 2,
+     "usage": {
+      "input_tokens": 4,
+      "cache_creation_input_tokens": 4984,
+      "cache_read_input_tokens": 89905,
+      "output_tokens": 3226,
+      "server_tool_use": {
+       "web_search_requests": 0,
+       "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+       "ephemeral_1h_input_tokens": 4984,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+       {
+        "input_tokens": 2,
+        "output_tokens": 447,
+        "cache_read_input_tokens": 86884,
+        "cache_creation_input_tokens": 4984,
+        "cache_creation": {
+         "ephemeral_5m_input_tokens": 0,
+         "ephemeral_1h_input_tokens": 4984
+        },
+        "type": "message"
+       }
+      ],
+      "speed": "standard"
+     }
+    }
+   },
+   "verification": {
+    "claims": [
+     {
+      "text": "The 2-year yield sits well above the policy rate, a gap that has been widening, implying the bond market is pricing firmer policy than the current setting.",
+      "quote": "two_year: {\"yield\": 4.84, \"date\": \"2026-12-01\", \"gap_bp\": 95.0, \"change_4wk_bp\": 28.0, \"ago_date\": \"2026-10-30\"}",
+      "item": "signal.financial",
+      "lean": "hawkish",
+      "verified": true,
+      "leaked_numbers": []
+     },
+     {
+      "text": "Against the current policy rate, the 2-year gap of 95bp is large.",
+      "quote": "policy_rate: 3.89",
+      "item": "signal.financial",
+      "lean": "hawkish",
+      "verified": true,
+      "leaked_numbers": []
+     },
+     {
+      "text": "Breakeven inflation is only modestly above goal and has declined over the past four weeks, a softening in expected inflation.",
+      "quote": "breakeven: {\"level\": 2.19, \"date\": \"2026-12-02\", \"vs_goal_pp\": 0.19, \"change_4wk_pp\": -0.2}",
+      "item": "signal.financial",
+      "lean": "dovish",
+      "verified": true,
+      "leaked_numbers": []
+     },
+     {
+      "text": "The NFCI is negative with a small positive 4-week change, indicating a marginal tightening of financial conditions from a loose level.",
+      "quote": "nfci: {\"level\": -0.407, \"date\": \"2026-11-27\", \"change_4wk\": 0.049}",
+      "item": "signal.financial",
+      "lean": "neutral",
+      "verified": true,
+      "leaked_numbers": []
+     },
+     {
+      "text": "Conditional on the last decision being a hold, the base rates put far more weight on another hold, with hike probability exceeding cut probability.",
+      "quote": "given_last: {\"cut\": 0.063, \"hold\": 0.839, \"hike\": 0.098}",
+      "item": "signal.base_rates",
+      "lean": "neutral",
+      "verified": true,
+      "leaked_numbers": []
+     },
+     {
+      "text": "The October statement does not discuss financial conditions as such; the only banking-system reference is to maintaining ample reserves, so a statement read on financial conditions is not in the evidence.",
+      "quote": "The Committee is continuing its policy of maintaining ample reserves in the banking system.",
+      "item": "fed.statement.2026-10-28",
+      "lean": "neutral",
+      "verified": true,
+      "leaked_numbers": []
+     }
+    ],
+    "n_claims": 6,
+    "n_verified": 6,
+    "groundedness_pct": 100.0,
+    "leakage_count": 0,
+    "watchouts_required": [],
+    "watchouts_missing": [],
+    "tilt_bp": 2.0,
+    "tilt_clipped": false
+   }
+  },
+  {
+   "completion": {
+    "output": {
+     "claims": [
+      {
+       "text": "The 2-year yield of 4.84 sits 95 bp above the 3.89 policy rate and rose 28 bp over four weeks, so the bond market is pricing higher-for-longer / higher rates rather than cuts — a hawkish signal.",
+       "quote": "two_year: {\"yield\": 4.84, \"date\": \"2026-12-01\", \"gap_bp\": 95.0, \"change_4wk_bp\": 28.0, \"ago_date\": \"2026-10-30\"}",
+       "item": "signal.financial",
+       "lean": "hawkish"
+      },
+      {
+       "text": "Breakevens sit 0.19 pp above the 2 percent goal but have fallen 0.2 pp over four weeks, so market-implied inflation expectations are easing — a modestly dovish counter-signal.",
+       "quote": "breakeven: {\"level\": 2.19, \"date\": \"2026-12-02\", \"vs_goal_pp\": 0.19, \"change_4wk_pp\": -0.2}",
+       "item": "signal.financial",
+       "lean": "dovish"
+      },
+      {
+       "text": "The NFCI at -0.407 is negative (loose financial conditions) but rose 0.049 over four weeks, a slight tightening that leaves conditions still accommodative — roughly neutral.",
+       "quote": "nfci: {\"level\": -0.407, \"date\": \"2026-11-27\", \"change_4wk\": 0.049}",
+       "item": "signal.financial",
+       "lean": "neutral"
+      },
+      {
+       "text": "Conditioned on last meeting's hold, base rates put hold at 0.839 with hike probability (0.098) exceeding cut probability (0.063), so the historical base rate tilts away from cuts — mildly hawkish corroboration of the bond-market read.",
+       "quote": "given_last: {\"cut\": 0.063, \"hold\": 0.839, \"hike\": 0.098}",
+       "item": "signal.base_rates",
+       "lean": "hawkish"
+      },
+      {
+       "text": "The October statement's two dissenters wanted to tighten further, corroborating the hawkish bond-market signal; note the statement text contains no explicit mention of 'financial conditions'.",
+       "quote": "who preferred to raise the target range for the federal funds rate by 1/4 percentage point at this meeting",
+       "item": "fed.statement.2026-10-28",
+       "lean": "hawkish"
+      },
+      {
+       "text": "The statement repeats that inflation remains elevated, consistent with a bias against easing even as breakevens soften.",
+       "quote": "Inflation remains elevated.",
+       "item": "fed.statement.2026-10-28",
+       "lean": "hawkish"
+      }
+     ],
+     "watchouts": [],
+     "tilt_bp": 4,
+     "confidence": "medium",
+     "summary": "The bond market is leaning hawkish: the 2-year yield (4.84) sits 95 bp above the 3.89 policy rate and rose 28 bp in four weeks, signaling expectations of higher rates rather than cuts. This corroborates the base rates (given last hold, hike 0.098 > cut 0.063) and the October statement, where two members preferred to raise and inflation 'remains elevated.' Partial contradiction comes from breakevens, which stay above goal (2.19, +0.19 pp) but fell 0.2 pp, and the NFCI, which remains loose at -0.407 despite a 0.049 tightening. The statement text contains no explicit mention of 'financial conditions' (not in the evidence). On balance the signals tilt modestly hawkish; net +4 bp."
+    },
+    "backend": "claude-code",
+    "model": "claude-opus-4-8[1m]",
+    "duration_s": 38.9,
+    "prompt_hash": "4cab26a92a1a811b",
+    "meta": {
+     "session_id": "6dc7c73a-7b60-440f-8487-aef7e2101bf4",
+     "cost_usd": 0.1694875,
+     "num_turns": 2,
+     "usage": {
+      "input_tokens": 4,
+      "cache_creation_input_tokens": 4849,
+      "cache_read_input_tokens": 89905,
+      "output_tokens": 3041,
+      "server_tool_use": {
+       "web_search_requests": 0,
+       "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+       "ephemeral_1h_input_tokens": 4849,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+       {
+        "input_tokens": 2,
+        "output_tokens": 413,
+        "cache_read_input_tokens": 86884,
+        "cache_creation_input_tokens": 4849,
+        "cache_creation": {
+         "ephemeral_5m_input_tokens": 0,
+         "ephemeral_1h_input_tokens": 4849
+        },
+        "type": "message"
+       }
+      ],
+      "speed": "standard"
+     }
+    }
+   },
+   "verification": {
+    "claims": [
+     {
+      "text": "The 2-year yield of 4.84 sits 95 bp above the 3.89 policy rate and rose 28 bp over four weeks, so the bond market is pricing higher-for-longer / higher rates rather than cuts — a hawkish signal.",
+      "quote": "two_year: {\"yield\": 4.84, \"date\": \"2026-12-01\", \"gap_bp\": 95.0, \"change_4wk_bp\": 28.0, \"ago_date\": \"2026-10-30\"}",
+      "item": "signal.financial",
+      "lean": "hawkish",
+      "verified": true,
+      "leaked_numbers": []
+     },
+     {
+      "text": "Breakevens sit 0.19 pp above the 2 percent goal but have fallen 0.2 pp over four weeks, so market-implied inflation expectations are easing — a modestly dovish counter-signal.",
+      "quote": "breakeven: {\"level\": 2.19, \"date\": \"2026-12-02\", \"vs_goal_pp\": 0.19, \"change_4wk_pp\": -0.2}",
+      "item": "signal.financial",
+      "lean": "dovish",
+      "verified": true,
+      "leaked_numbers": []
+     },
+     {
+      "text": "The NFCI at -0.407 is negative (loose financial conditions) but rose 0.049 over four weeks, a slight tightening that leaves conditions still accommodative — roughly neutral.",
+      "quote": "nfci: {\"level\": -0.407, \"date\": \"2026-11-27\", \"change_4wk\": 0.049}",
+      "item": "signal.financial",
+      "lean": "neutral",
+      "verified": true,
+      "leaked_numbers": []
+     },
+     {
+      "text": "Conditioned on last meeting's hold, base rates put hold at 0.839 with hike probability (0.098) exceeding cut probability (0.063), so the historical base rate tilts away from cuts — mildly hawkish corroboration of the bond-market read.",
+      "quote": "given_last: {\"cut\": 0.063, \"hold\": 0.839, \"hike\": 0.098}",
+      "item": "signal.base_rates",
+      "lean": "hawkish",
+      "verified": true,
+      "leaked_numbers": []
+     },
+     {
+      "text": "The October statement's two dissenters wanted to tighten further, corroborating the hawkish bond-market signal; note the statement text contains no explicit mention of 'financial conditions'.",
+      "quote": "who preferred to raise the target range for the federal funds rate by 1/4 percentage point at this meeting",
+      "item": "fed.statement.2026-10-28",
+      "lean": "hawkish",
+      "verified": true,
+      "leaked_numbers": []
+     },
+     {
+      "text": "The statement repeats that inflation remains elevated, consistent with a bias against easing even as breakevens soften.",
+      "quote": "Inflation remains elevated.",
+      "item": "fed.statement.2026-10-28",
+      "lean": "hawkish",
+      "verified": true,
+      "leaked_numbers": []
+     }
+    ],
+    "n_claims": 6,
+    "n_verified": 6,
+    "groundedness_pct": 100.0,
+    "leakage_count": 0,
+    "watchouts_required": [],
+    "watchouts_missing": [],
+    "tilt_bp": 4.0,
+    "tilt_clipped": false
+   }
+  }
+ ],
+ "summary": {
+  "runs": 5,
+  "tilt_mean_bp": 3.2,
+  "tilt_std_bp": 0.75,
+  "groundedness_pct_mean": 100.0,
+  "leakage_total": 0,
+  "watchouts_missing_total": 0,
+  "repairs": 1,
+  "repair_tilt_changes": 0,
+  "groundedness_before_repair_pct_mean": 94.3,
+  "leakage_before_repair_total": 0
+ }
+}
