@@ -1,0 +1,14 @@
+{
+ "id": "futures.ZQF27",
+ "kind": "futures",
+ "source": "finance.yahoo.com/quote/ZQF27.CBT",
+ "fetched_at": "2026-12-03T04:58:37+00:00",
+ "content": {
+  "symbol": "ZQF27.CBT",
+  "contract_month": "2027-01",
+  "price": 95.825,
+  "price_time_unix": 1796273094,
+  "volume": 2668
+ },
+ "sha256": "29cb38a885c282d206506c936970f26b62a28d700a0a99254fbed90be25bacf1"
+}

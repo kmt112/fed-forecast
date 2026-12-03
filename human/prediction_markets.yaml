@@ -64,3 +64,21 @@ markets:
     19.5, +50 2.45, -25 0.45, -50 0.25. Event volume $7.1m over the five buckets.
     Kalshi KXFEDDECISION-26DEC listed but no prices in the public feed at this time.'
   status: active
+- id: H6-005
+  venue: polymarket
+  meeting: '2026-12-09'
+  observed_at: '2026-12-03T04:54:00'
+  author: tankahming123
+  url: https://polymarket.com/event/fed-decision-in-december-20260729232808632
+  prices:
+    '-50': 0.05
+    '-25': 0.05
+    '0': 1.05
+    '25': 95.2
+    '50': 3.85
+  volume_usd: 90003364.0
+  note: 'Mid prices 3 Dec 04:54 UTC from the public gamma API: +25 95.2 (bid 95.1
+    / ask 95.3), +50 3.85 (3.8 / 3.9), no change 1.05 (1.0 / 1.1), -25 0.05 and -50
+    0.05 (no bid, ask 0.1). Event volume $90.0m over the five buckets, liquidity $5.0m.
+    Replaces H6-004 (29 Oct) as the latest entry for this meeting.'
+  status: active

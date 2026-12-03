@@ -1,0 +1,25 @@
+{
+ "id": "human.pm.H6-005",
+ "kind": "prediction_market",
+ "source": "human/prediction_markets.yaml",
+ "fetched_at": "2026-12-03T04:58:57+00:00",
+ "content": {
+  "id": "H6-005",
+  "venue": "polymarket",
+  "meeting": "2026-12-09",
+  "observed_at": "2026-12-03T04:54:00",
+  "author": "tankahming123",
+  "url": "https://polymarket.com/event/fed-decision-in-december-20260729232808632",
+  "prices": {
+   "-50": 0.05,
+   "-25": 0.05,
+   "0": 1.05,
+   "25": 95.2,
+   "50": 3.85
+  },
+  "volume_usd": 90003364.0,
+  "note": "Mid prices 3 Dec 04:54 UTC from the public gamma API: +25 95.2 (bid 95.1 / ask 95.3), +50 3.85 (3.8 / 3.9), no change 1.05 (1.0 / 1.1), -25 0.05 and -50 0.05 (no bid, ask 0.1). Event volume $90.0m over the five buckets, liquidity $5.0m. Replaces H6-004 (29 Oct) as the latest entry for this meeting.",
+  "status": "active"
+ },
+ "sha256": "6f14e00c8b5f1ccba7f8cf2b6c65d3183ce3178667d5a5592c87efd02e4f9cdc"
+}

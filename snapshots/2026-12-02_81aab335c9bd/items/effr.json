@@ -1,0 +1,77 @@
+{
+ "id": "effr",
+ "kind": "effr",
+ "source": "markets.newyorkfed.org/api/rates/unsecured/effr",
+ "fetched_at": "2026-12-03T04:58:37+00:00",
+ "content": {
+  "latest": {
+   "date": "2026-12-01",
+   "effr": 3.89,
+   "target_low": 3.75,
+   "target_high": 4.0
+  },
+  "history": [
+   {
+    "date": "2026-12-01",
+    "effr": 3.89,
+    "target_low": 3.75,
+    "target_high": 4.0
+   },
+   {
+    "date": "2026-11-30",
+    "effr": 3.89,
+    "target_low": 3.75,
+    "target_high": 4.0
+   },
+   {
+    "date": "2026-11-27",
+    "effr": 3.88,
+    "target_low": 3.75,
+    "target_high": 4.0
+   },
+   {
+    "date": "2026-11-25",
+    "effr": 3.88,
+    "target_low": 3.75,
+    "target_high": 4.0
+   },
+   {
+    "date": "2026-11-24",
+    "effr": 3.88,
+    "target_low": 3.75,
+    "target_high": 4.0
+   },
+   {
+    "date": "2026-11-23",
+    "effr": 3.88,
+    "target_low": 3.75,
+    "target_high": 4.0
+   },
+   {
+    "date": "2026-11-20",
+    "effr": 3.88,
+    "target_low": 3.75,
+    "target_high": 4.0
+   },
+   {
+    "date": "2026-11-19",
+    "effr": 3.88,
+    "target_low": 3.75,
+    "target_high": 4.0
+   },
+   {
+    "date": "2026-11-18",
+    "effr": 3.88,
+    "target_low": 3.75,
+    "target_high": 4.0
+   },
+   {
+    "date": "2026-11-17",
+    "effr": 3.88,
+    "target_low": 3.75,
+    "target_high": 4.0
+   }
+  ]
+ },
+ "sha256": "0f36cbb8259e8ef65c370135bf85fe6aa452d3a2119c45ba95905cd656b4a302"
+}
