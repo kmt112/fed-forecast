@@ -62,6 +62,9 @@ def _cmd_forecast(args: argparse.Namespace) -> None:
     n = len(fc["human"]["views_applied"])
     print(f"human_adjusted ({n} active view{'s' if n != 1 else ''}, net tilt {fc['human']['net_budget'] * 100:+.0f} pp):")
     _bars(fc["human_adjusted"])
+    from fedcast import disagreement
+
+    print("vs the market: " + disagreement.sentence(disagreement.compute(fc)))
 
 
 def _cmd_score(args: argparse.Namespace) -> None:

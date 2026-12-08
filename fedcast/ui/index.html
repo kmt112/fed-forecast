@@ -218,6 +218,7 @@
         <div class="card"><h3>Machine only</h3><p class="sub">Models and the pool, nothing else.</p><div id="bars-machine"></div></div>
         <div class="card"><h3>With your views <span id="tilt-note" class="sub" style="display:inline"></span></h3><p class="sub">Same forecast after your active views, tilt capped at 10 pp.</p><div id="bars-human"></div></div>
       </div>
+      <div class="card"><h3>Where FedCast differs from the market</h3><p class="sub" id="gap-note">The final forecast against the futures price and the prediction market, outcome by outcome.</p><div id="gap-table"></div></div>
       <div class="card"><div class="meta" id="forecast-meta"></div><div id="updates-detail" class="sub" style="margin:8px 0 0"></div></div>
     </section>
 
@@ -470,6 +471,15 @@ function render(s) {
   bars($("bars-human"), fc && fc.human_adjusted, true);
   $("tilt-note").textContent = fc ? `(net tilt ${(fc.human.net_budget * 100 >= 0 ? "+" : "") + (fc.human.net_budget * 100).toFixed(0)} pp)` : "";
 
+  const gap = latest && latest.disagreement;
+  if (gap) {
+    const pm = gap.prediction_market, cell = r => `<td style="text-align:right">${pct(r.market)}</td><td style="text-align:right;${r.flag ? "font-weight:700;color:var(--warn, #b45309)" : ""}">${r.gap_pp >= 0 ? "+" : ""}${r.gap_pp.toFixed(1)}</td>`;
+    $("gap-note").textContent = gap.sentence;
+    $("gap-table").innerHTML = `<table><tr><th>Outcome</th><th style="text-align:right">FedCast</th><th style="text-align:right">Futures</th><th style="text-align:right">Gap, points</th>${pm ? `<th style="text-align:right">Prediction market</th><th style="text-align:right">Gap, points</th>` : ""}</tr>
+      ${gap.futures.rows.map((r, i) => `<tr><td>${esc(label(String(r.outcome)))}</td><td style="text-align:right">${pct(r.fedcast)}</td>${cell(r)}${pm ? cell(pm.rows[i]) : ""}</tr>`).join("")}</table>
+      <p class="sub" style="margin:8px 0 0">A gap of ${gap.threshold_pp.toFixed(0)} points or more is highlighted. Expected change: FedCast ${gap.futures.expected_bp.fedcast >= 0 ? "+" : ""}${gap.futures.expected_bp.fedcast.toFixed(1)} bp, futures ${gap.futures.expected_bp.market >= 0 ? "+" : ""}${gap.futures.expected_bp.market.toFixed(1)} bp. Display only: it never changes the forecast.</p>`;
+  } else { $("gap-note").textContent = fc ? "No futures read in this entry: nothing to compare against." : "No forecast yet."; $("gap-table").innerHTML = ""; }
+
   let meta = "";
   if (fc) meta += `<span>Ledger entry #${latest.entry.seq} · snapshot <code>${esc(fc.snapshot_hash.slice(0, 12))}</code> · code <code>${esc(latest.entry.code_version)}</code></span>`;
   if (fc && fc.analysts) meta += fc.analysts.tilts_bp && Object.keys(fc.analysts.tilts_bp).length
@@ -581,7 +591,7 @@ function renderScores(s) {
       ${Object.entries(r.baselines || {}).map(([k, v]) => row("baseline: " + k.replace(/_/g, " "), v)).join("")}
       </table></div>
       ${r.entries.length > 1 ? `<details style="margin-top:6px"><summary class="sub" style="cursor:pointer;margin:0">All ${r.entries.length} forecasts of this meeting, oldest first</summary><div class="scroll"><table style="margin-top:6px"><tr><th>#</th><th>Recorded</th><th>Snapshot</th><th style="text-align:right">machine p(outcome)</th><th style="text-align:right">log</th><th style="text-align:right">Brier</th></tr>
-        ${r.entries.map(e => { const v = e.tracks.machine_only; return `<tr><td>${e.seq}</td><td>${esc(e.created_at.replace("T", " ").slice(0, 16))}</td><td><code>${esc(e.snapshot)}</code></td><td style="text-align:right">${(v.p_outcome * 100).toFixed(1)}%</td><td style="text-align:right">${fmtLog(v)}</td><td style="text-align:right">${v.brier.toFixed(3)}</td></tr>`; }).join("")}</table></div></details>` : ""}
+        ${r.entries.map(e => { const v = e.tracks && e.tracks.machine_only, head = `<tr><td>${e.seq}</td><td>${esc(e.created_at.replace("T", " ").slice(0, 16))}</td><td><code>${esc(e.snapshot)}</code></td>`; return v ? head + `<td style="text-align:right">${(v.p_outcome * 100).toFixed(1)}%</td><td style="text-align:right">${fmtLog(v)}</td><td style="text-align:right">${v.brier.toFixed(3)}</td></tr>` : head + `<td colspan="3" class="sub" style="text-align:right">${e.after_decision ? "recorded after the decision: not scored" : "not scored"}</td></tr>`; }).join("")}</table></div></details>` : ""}
     </div>`; }).join("");
 }
 $("score-action").onclick = e => { const m = e.target.dataset.score; if (m) post("/api/score", { meeting: m }, "Scoring…"); };

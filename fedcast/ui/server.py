@@ -21,7 +21,7 @@ from pathlib import Path
 
 import yaml
 
-from fedcast import config, dag, evals, forecast, journey, ledger, scoring, snapshot, updates
+from fedcast import config, dag, disagreement, evals, forecast, journey, ledger, scoring, snapshot, updates
 from fedcast.human import documents as docs_store
 from fedcast.human import prediction_markets as pm_store
 from fedcast.human.extract import SUPPORTED, extract_text
@@ -125,6 +125,8 @@ def state() -> dict:
                          "dag": dag.build(last, snap, out["watchlist"], analyses) if snap else None,
                          "analyses": {k: _trim_analysis(v) for k, v in analyses.items()},
                          "measurements": evals.measure(analyses)}
+        gaps = disagreement.compute(last["forecast"])
+        out["latest"]["disagreement"] = {**gaps, "sentence": disagreement.sentence(gaps)} if gaps else None
         if snap is not None:
             try:
                 out["latest"]["measurements"] += evals.deterministic(snap, entries, _snapshot_by_hash, spec_hash())
